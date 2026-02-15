@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine 💗</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+body{
+overflow-x:hidden;
+background:linear-gradient(-45deg,#ffd1dc,#ffc0cb,#ffb6c1,#ffe4ec);
+background-size:400% 400%;
+animation:gradientBG 12s ease infinite;
+color:white;
+}
+
+@keyframes gradientBG{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+
+section{
+min-height:100vh;
+display:none;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:25px;
+text-align:center;
+position:relative;
+}
+
+.active{display:flex;}
+
+h1{font-size:28px;margin-bottom:10px;}
+h2{font-size:22px;margin-bottom:10px;}
+p{font-size:17px;margin-bottom:10px;}
+
+button{
+padding:14px 26px;
+margin-top:15px;
+border:none;
+border-radius:30px;
+background:#ff0066;
+color:white;
+font-size:16px;
+font-weight:700;
+cursor:pointer;
+box-shadow:0 5px 20px rgba(0,0,0,0.3);
+transition:.3s;
+}
+
+/* animations */
+.fade{opacity:0;animation:fade 1s forwards;}
+@keyframes fade{to{opacity:1}}
+
+.slide-left{opacity:0;transform:translateX(-40px);animation:slideLeft 1s forwards;}
+@keyframes slideLeft{to{opacity:1;transform:translateX(0)}}
+
+.slide-right{opacity:0;transform:translateX(40px);animation:slideRight 1s forwards;}
+@keyframes slideRight{to{opacity:1;transform:translateX(0)}}
+
+.slide-up{opacity:0;transform:translateY(40px);animation:slideUp 1s forwards;}
+@keyframes slideUp{to{opacity:1;transform:translateY(0)}}
+
+.zoom{animation:zoom 6s ease forwards;}
+@keyframes zoom{
+0%{transform:scale(1)}
+100%{transform:scale(1.1)}
+}
+
+.shake{
+animation:shake .4s;
+box-shadow:0 0 20px #fff,0 0 40px #ff4da6;
+}
+@keyframes shake{
+0%{transform:translateX(0)}
+25%{transform:translateX(-6px)}
+50%{transform:translateX(6px)}
+75%{transform:translateX(-6px)}
+100%{transform:translateX(0)}
+}
+
+.timeline img{
+width:100%;
+max-width:320px;
+border-radius:20px;
+margin:15px 0;
+box-shadow:0 10px 25px rgba(0,0,0,.3);
+opacity:0;
+}
+
+.dark{
+background:rgba(0,0,0,.8);
+}
+
+.type-line{
+font-size:20px;
+margin:10px 0;
+opacity:0;
+}
+
+.bg-blur{
+position:absolute;
+width:100%;
+height:100%;
+top:0;
+left:0;
+background:url("assets/couple2.jpg") center/cover;
+filter:blur(10px);
+opacity:.5;
+z-index:0;
+}
+
+.letter-box{
+position:relative;
+z-index:2;
+background:rgba(255,255,255,.9);
+color:black;
+padding:20px;
+border-radius:20px;
+max-width:340px;
+}
+
+.heart{
+position:fixed;
+font-size:24px;
+animation:floatUp 3s linear forwards;
+}
+@keyframes floatUp{
+0%{transform:translateY(0);opacity:1}
+100%{transform:translateY(-500px);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" src="assets/music.mp3" loop></audio>
+
+<!-- SCENE 1 -->
+<section id="scene1" class="active">
+<h2 class="fade">14/2 đã qua rồi...</h2>
+<p class="fade" style="animation-delay:1s">...nhưng có một điều anh vẫn giữ lại.</p>
+<button onclick="start()">Mở ra xem thử 💗</button>
+</section>
+
+<!-- SCENE 2 CHAT -->
+<section id="scene2">
+<div id="chatBox"></div>
+<button id="nextBtn" style="display:none" onclick="next(3)">Anh đã chuẩn bị cái này...</button>
+</section>
+
+<!-- SCENE 3 TẾT -->
+<section id="scene3">
+<div class="timeline">
+<h2 id="t1">Tết năm nay 🌸</h2>
+<img id="img1" src="assets/tet.jpg">
+<p id="t2">Anh bận... nhưng lúc nào cũng nghĩ về em.</p>
+<img id="img2" src="assets/couple1.jpg">
+<p id="t3">Anh không cần 14/2 hoàn hảo.</p>
+<p id="t4">Anh chỉ cần có em trong những ngày bình thường.</p>
+</div>
+<button id="toQuestion" style="display:none" onclick="next(4)">Nhưng còn một điều...</button>
+</section>
+
+<!-- SCENE 4 QUESTION -->
+<section id="scene4">
+<h2>Em nghĩ anh thích điều gì nhất ở em?</h2>
+<button onclick="answer(this)">A. Nụ cười</button>
+<button onclick="answer(this)">B. Sự dễ thương</button>
+<button onclick="answer(this)">C. Tất cả</button>
+<p id="reply"></p>
+</section>
+
+<!-- SCENE 5 CINEMATIC -->
+<section id="scene5" class="dark">
+<div id="cinematicText"></div>
+<img id="finalImg" src="assets/couple2.jpg" style="width:100%;max-width:350px;border-radius:20px;opacity:0;margin-top:20px;">
+</section>
+
+<!-- SCENE 6 LETTER -->
+<section id="scene6">
+<div class="bg-blur"></div>
+<div class="letter-box">
+<h2>Thư cho em 💗</h2>
+<div id="typedText"></div>
+<button onclick="love()">💗 Đồng ý</button>
+</div>
+</section>
+
+<script>
+const music=document.getElementById("bgMusic");
+
+function start(){
+music.play().catch(()=>{});
+next(2);
+startChat();
+}
+
+function next(n){
+document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+document.getElementById("scene"+n).classList.add("active");
+if(n===3) startTet();
+if(n===5) cinematic();
+if(n===6) typeLetter();
+}
+
+/* CHAT */
+function startChat(){
+const msgs=[
+"Tết bận quá ha...",
+"Anh tính Valentine này làm cái gì đó cho em...",
+"Nhưng cuối cùng mình lại không gặp nhau được.",
+"Anh hơi tiếc.",
+"Nhưng anh không muốn nó kết thúc như vậy."
+];
+let box=document.getElementById("chatBox");
+let i=0;
+
+function show(){
+if(i>=msgs.length){
+document.getElementById("nextBtn").style.display="inline-block";
+return;
+}
+let p=document.createElement("p");
+p.className="slide-right";
+p.innerText=msgs[i];
+box.appendChild(p);
+i++;
+setTimeout(show,1800);
+}
+show();
+}
+
+/* TẾT ANIMATION */
+function startTet(){
+setTimeout(()=>{t1.classList.add("fade")},500);
+setTimeout(()=>{img1.classList.add("slide-left")},2000);
+setTimeout(()=>{t2.classList.add("slide-up")},3500);
+setTimeout(()=>{img2.classList.add("slide-right")},5000);
+setTimeout(()=>{t3.classList.add("fade")},6500);
+setTimeout(()=>{t4.classList.add("slide-up")},8000);
+setTimeout(()=>{toQuestion.style.display="inline-block";},9500);
+}
+
+/* QUESTION */
+function answer(btn){
+btn.classList.add("shake");
+reply.innerText="Sai rồi 😌 Anh thích cách em là chính em 💗";
+reply.classList.add("fade");
+for(let i=0;i<10;i++){
+let h=document.createElement("div");
+h.className="heart";
+h.style.left=Math.random()*100+"%";
+h.innerHTML="💗";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),3000);
+}
+setTimeout(()=>next(5),2500);
+}
+
+/* CINEMATIC */
+function cinematic(){
+const lines=[
+"Anh nhận ra một điều…",
+"",
+"Anh không thích em vì một lý do nào cả.",
+"",
+"Anh thích em…",
+"Vì em là chính em."
+];
+let i=0;
+function show(){
+if(i>=lines.length){
+finalImg.style.opacity=1;
+finalImg.classList.add("zoom");
+setTimeout(()=>next(6),6000);
+return;
+}
+let p=document.createElement("div");
+p.className="type-line fade";
+p.innerText=lines[i];
+cinematicText.appendChild(p);
+i++;
+setTimeout(show,2000);
+}
+show();
+}
+
+/* LETTER TYPE */
+function typeLetter(){
+const text="Nếu năm nay mình lỡ một ngày Valentine... thì mình bù bằng cả năm còn lại được không?";
+let i=0;
+function type(){
+if(i<text.length){
+typedText.innerHTML+=text.charAt(i);
+i++;
+setTimeout(type,40);
+}
+}
+type();
+}
+
+/* LOVE */
+function love(){
+for(let i=0;i<80;i++){
+let h=document.createElement("div");
+h.className="heart";
+h.style.left=Math.random()*100+"%";
+h.innerHTML="💗";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),3000);
+}
+}
+</script>
+
+</body>
+</html>
